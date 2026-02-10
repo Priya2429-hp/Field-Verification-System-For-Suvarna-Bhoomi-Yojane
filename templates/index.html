@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBY Field Verification</title>
+    <!-- LINK CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Suvarna Bhoomi Yojane - Field Verification</h1>
+
+        <!-- ====== ADD FARMER FORM ====== -->
+        <form method="POST" action="/">
+            <input type="text" name="name" placeholder="Farmer Name" required>
+            <input type="text" name="village" placeholder="Village" required>
+            <input type="number" step="0.01" name="land" placeholder="Land (in acres)" required>
+            <input type="text" name="crop_before" placeholder="Crop Before" required>
+            <input type="text" name="crop_after" placeholder="Crop After" required>
+            <button type="submit">Add Farmer</button>
+        </form>
+
+        <!-- ====== FARMERS TABLE ====== -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Village</th>
+                    <th>Land (acres)</th>
+                    <th>Crop Before</th>
+                    <th>Crop After</th>
+                    <th>Verification</th>
+                    <th>Incentive</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for farmer in farmers %}
+                <tr>
+                    <td>{{ farmer[0] }}</td>
+                    <td>{{ farmer[1] }}</td>
+                    <td>{{ farmer[2] }}</td>
+                    <td>{{ farmer[3] }}</td>
+                    <td>{{ farmer[4] }}</td>
+                    <td>{{ farmer[5] }}</td>
+                    <td class="{% if farmer[6]=='Verified' %}verified{% elif farmer[6]=='Rejected' %}rejected{% else %}pending{% endif %}">
+                        {{ farmer[6] }}
+                    </td>
+                    <td class="{% if farmer[7]=='Approved' %}verified{% elif farmer[7]=='Not Approved' %}rejected{% else %}pending{% endif %}">
+                        {{ farmer[7] }}
+                    </td>
+                    <td>
+                        <a href="/verify/{{ farmer[0] }}" class="verify-btn">Verify</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
